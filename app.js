@@ -271,8 +271,6 @@ const PROPERTIES = [
 
 /* Application State */
 const state = {
-  tier: "pro", // "basic" | "intermediate" | "pro"
-  lang: "en",  // "en" | "ar"
   category: "All",
   purpose: "All",
   query: "",
@@ -280,77 +278,6 @@ const state = {
   sort: "featured",
   savedIds: loadSavedIds(),
 };
-
-/* Tier Configuration */
-const TIER_INFO = {
-  basic: {
-    label: "Basic",
-    price: "AED 3,000",
-    maxPerCategory: 2, // 6 total listings (2 Plots, 2 Houses, 2 Buildings)
-  },
-  intermediate: {
-    label: "Intermediate",
-    price: "AED 5,000",
-    maxPerCategory: 3, // 9 total listings
-  },
-  pro: {
-    label: "Pro",
-    price: "AED 6,000",
-    maxPerCategory: 99, // Full catalog + unlimited ready
-  },
-};
-
-/* Arabic / English UI Dictionary (Pro Tier Language Toggle) */
-const I18N = {
-  en: {
-    navCategories: "Categories",
-    navProperties: "Properties",
-    navPlots: "Plots",
-    navHouses: "Houses",
-    navBuildings: "Buildings",
-    navEstimator: "Estimator",
-    navContact: "Contact",
-    heroEyebrow: "Dubai • Abu Dhabi • Sharjah • Freehold",
-    heroTitle: "Spaces built to live in.<br /><em>Land built to last.</em>",
-    heroSubtitle:
-      "Discover DLD-verified freehold plots, luxury family villas, and high-yield commercial buildings across the Gulf — with transparent AED pricing and direct WhatsApp & email advisory.",
-    heroBrowse: "Browse Listings",
-    heroWa: "Talk on WhatsApp",
-    catEyebrow: "Featured Collection",
-    catHeading: "Curated listings ready for viewing",
-    langBtn: "عربي",
-  },
-  ar: {
-    navCategories: "الفئات",
-    navProperties: "العقارات",
-    navPlots: "الأراضي",
-    navHouses: "الفلل والمنازل",
-    navBuildings: "المباني",
-    navEstimator: "حاسبة التمويل",
-    navContact: "تواصل معنا",
-    heroEyebrow: "دبي • أبوظبي • الشارقة • تملك حر",
-    heroTitle: "مساحات صُممت للسكن.<br /><em>وأرضٌ تدوم للأجيال.</em>",
-    heroSubtitle:
-      "اكتشف أراضي التملك الحر الموثقة، والفلل العائلية الفاخرة، والمباني التجارية ذات العوائد العالية في الخليج بأسعار واضحة بالدرهم الإماراتي وتواصل مباشر عبر واتساب والبريد.",
-    heroBrowse: "تصفح العقارات",
-    heroWa: "تحدث عبر واتساب",
-    catEyebrow: "المجموعة المختارة",
-    catHeading: "عقارات جاهزة للمعاينة الآن",
-    langBtn: "EN",
-  },
-};
-
-function getTierProperties() {
-  const limit = TIER_INFO[state.tier].maxPerCategory;
-  const counts = { Plot: 0, House: 0, Building: 0 };
-  return PROPERTIES.filter((p) => {
-    if (counts[p.category] < limit) {
-      counts[p.category]++;
-      return true;
-    }
-    return false;
-  });
-}
 
 function loadSavedIds() {
   try {
@@ -423,11 +350,10 @@ function initSiteConfig() {
 
 /* Update Category Counts */
 function updateCounts() {
-  const visible = getTierProperties();
-  const total = visible.length;
-  const plots = visible.filter((p) => p.category === "Plot").length;
-  const houses = visible.filter((p) => p.category === "House").length;
-  const buildings = visible.filter((p) => p.category === "Building").length;
+  const total = PROPERTIES.length;
+  const plots = PROPERTIES.filter((p) => p.category === "Plot").length;
+  const houses = PROPERTIES.filter((p) => p.category === "House").length;
+  const buildings = PROPERTIES.filter((p) => p.category === "Building").length;
 
   const setText = (id, val) => {
     const el = document.getElementById(id);
@@ -447,19 +373,19 @@ function updateCounts() {
 
 /* Filtering & Sorting Logic */
 function getFilteredProperties() {
-  let list = [...getTierProperties()];
+  let list = [...PROPERTIES];
 
-  if (state.tier === "pro" && state.category === "Saved") {
+  if (state.category === "Saved") {
     list = list.filter((p) => state.savedIds.includes(p.id));
-  } else if (state.category !== "All" && state.category !== "Saved") {
+  } else if (state.category !== "All") {
     list = list.filter((p) => p.category === state.category);
   }
 
-  if (state.tier !== "basic" && state.purpose !== "All") {
+  if (state.purpose !== "All") {
     list = list.filter((p) => p.purpose === state.purpose);
   }
 
-  if (state.tier === "pro" && state.query.trim()) {
+  if (state.query.trim()) {
     const q = state.query.trim().toLowerCase();
     list = list.filter(
       (p) =>
@@ -471,27 +397,25 @@ function getFilteredProperties() {
     );
   }
 
-  if (state.tier === "pro" && state.budget !== "any") {
+  if (state.budget !== "any") {
     const [minStr, maxStr] = state.budget.split("-");
     const min = Number(minStr);
     const max = Number(maxStr);
     list = list.filter((p) => p.purpose === "For Sale" && p.price >= min && p.price <= max);
   }
 
-  if (state.tier !== "basic") {
-    switch (state.sort) {
-      case "price-asc":
-        list.sort((a, b) => a.price - b.price);
-        break;
-      case "price-desc":
-        list.sort((a, b) => b.price - a.price);
-        break;
-      case "newest":
-        list.sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
-        break;
-      default:
-        list.sort((a, b) => a.featuredOrder - b.featuredOrder);
-    }
+  switch (state.sort) {
+    case "price-asc":
+      list.sort((a, b) => a.price - b.price);
+      break;
+    case "price-desc":
+      list.sort((a, b) => b.price - a.price);
+      break;
+    case "newest":
+      list.sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
+      break;
+    default:
+      list.sort((a, b) => a.featuredOrder - b.featuredOrder);
   }
 
   return list;
@@ -560,7 +484,7 @@ function renderProperties() {
             <span class="badge badge-cat">${p.category}</span>
             <span class="badge badge-status">${p.purpose}</span>
           </div>
-          <button type="button" class="fav-btn ${isSaved ? "is-saved" : ""}" data-fav-id="${p.id}" data-min-tier="pro" aria-label="${isSaved ? "Remove from saved" : "Save property"}">
+          <button type="button" class="fav-btn ${isSaved ? "is-saved" : ""}" data-fav-id="${p.id}" aria-label="${isSaved ? "Remove from saved" : "Save property"}">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
@@ -593,11 +517,7 @@ function renderProperties() {
           </div>
 
           <div class="property-actions">
-            ${
-              state.tier === "basic"
-                ? `<a href="${buildWhatsAppUrl(waMsg)}" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
-                : `<button type="button" class="btn btn-primary btn-sm" data-open-id="${p.id}">View Details</button>`
-            }
+            <button type="button" class="btn btn-primary btn-sm" data-open-id="${p.id}">View Details</button>
             <a href="${buildWhatsAppUrl(waMsg)}" class="icon-action-btn icon-action-wa" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp about ${p.title}" aria-label="Inquire via WhatsApp about ${p.title}">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
@@ -664,7 +584,6 @@ function calcMonthlyPayment(price, downPct, ratePct, years) {
 
 /* Property Detail Modal */
 function openPropertyModal(id) {
-  if (state.tier === "basic") return; // Full detail modal unlocked from Intermediate+
   const p = PROPERTIES.find((item) => item.id === id);
   if (!p) return;
 
@@ -739,12 +658,12 @@ function openPropertyModal(id) {
             <button type="button" class="btn btn-outline-dark btn-sm btn-block" id="modalCopyBtn">
               Copy Property Summary
             </button>
-            <button type="button" class="text-link-btn" id="modalSaveBtn" data-min-tier="pro" style="margin-top:0.2rem; text-align:center;">
+            <button type="button" class="text-link-btn" id="modalSaveBtn" style="margin-top:0.2rem; text-align:center;">
               ${isSaved ? "★ Saved in your shortlist" : "☆ Save to shortlist"}
             </button>
           </div>
 
-          <form class="visit-form" id="modalVisitForm" data-min-tier="pro">
+          <form class="visit-form" id="modalVisitForm">
             <strong style="font-size:0.86rem; color:var(--pine);">Schedule a Site Visit</strong>
             <input type="text" id="visitName" placeholder="Your name" required />
             <input type="date" id="visitDate" required />
@@ -757,11 +676,11 @@ function openPropertyModal(id) {
 
         ${
           emiData
-            ? `<div class="modal-emi-note" data-min-tier="pro">
+            ? `<div class="modal-emi-note">
                 Estimated UAE mortgage (20% down, 4.75%, 25 yrs): <strong>${formatMoney(emiData.monthly)} / mo</strong>.
                 <button type="button" class="text-link-btn" id="modalLoadCalcBtn" style="display:block; margin-top:0.35rem;">Open in AED Mortgage Estimator &rarr;</button>
               </div>`
-            : `<div class="modal-emi-note" data-min-tier="pro">
+            : `<div class="modal-emi-note">
                 Flexible cheque terms available (2 or 4 cheques) with full Ejari / tenancy registration. Reach us on WhatsApp or email to request the lease sheet.
               </div>`
         }
@@ -1146,128 +1065,6 @@ function initScrollReveal() {
   els.forEach((el) => observer.observe(el));
 }
 
-/* Tier Switcher & Proposal Quotation Modal */
-function setLanguage(lang) {
-  state.lang = lang === "ar" ? "ar" : "en";
-  document.documentElement.setAttribute("dir", state.lang === "ar" ? "rtl" : "ltr");
-  document.documentElement.setAttribute("lang", state.lang);
-  const dict = I18N[state.lang];
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
-  });
-  const btn = document.getElementById("langToggleBtn");
-  if (btn) btn.textContent = dict.langBtn;
-}
-
-function setTier(tier, notify = true) {
-  if (!TIER_INFO[tier]) tier = "pro";
-  state.tier = tier;
-  document.body.classList.remove("tier-basic", "tier-intermediate", "tier-pro");
-  document.body.classList.add(`tier-${tier}`);
-
-  // Update active tab in showcase bar
-  document.querySelectorAll(".tier-tab").forEach((tab) => {
-    const active = tab.dataset.tier === tier;
-    tab.classList.toggle("is-active", active);
-    tab.setAttribute("aria-selected", String(active));
-  });
-
-  // Reset non-pro states cleanly when downgrading preview
-  if (tier !== "pro") {
-    if (state.lang === "ar") setLanguage("en");
-    if (state.category === "Saved") state.category = "All";
-    state.query = "";
-    state.budget = "any";
-  }
-  if (tier === "basic") {
-    state.purpose = "All";
-    state.sort = "featured";
-  }
-
-  // Keep URL query param in sync for easy single-link sharing
-  try {
-    const url = new URL(window.location.href);
-    url.searchParams.set("plan", tier);
-    window.history.replaceState({}, "", url.toString());
-  } catch {
-    /* ignore */
-  }
-
-  renderProperties();
-  if (notify) {
-    showToast(`Previewing ${TIER_INFO[tier].label} Plan (${TIER_INFO[tier].price})`);
-  }
-}
-
-function openQuotationModal() {
-  const modal = document.getElementById("quotationModal");
-  if (!modal) return;
-  modal.hidden = false;
-  document.body.style.overflow = "hidden";
-}
-
-function closeQuotationModal() {
-  const modal = document.getElementById("quotationModal");
-  if (!modal) return;
-  modal.hidden = true;
-  document.body.style.overflow = "";
-}
-
-function initTierShowcaseAndQuotation() {
-  // Plan selector tabs
-  document.querySelectorAll(".tier-tab").forEach((tab) => {
-    tab.addEventListener("click", () => setTier(tab.dataset.tier, true));
-  });
-
-  // Preview buttons inside quotation modal
-  document.querySelectorAll("[data-preview-from-quote]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      closeQuotationModal();
-      setTier(btn.dataset.previewFromQuote, true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-
-  // Pre-fill WhatsApp approval links inside quotation modal
-  document.querySelectorAll(".js-approve-plan").forEach((link) => {
-    const plan = link.dataset.planName;
-    const price = link.dataset.planPrice;
-    const msg = `Hello, I reviewed the Website Proposal & Quotation (Ref: QT-2026-IA01) for *${SITE_CONFIG.brandName}* and would like to proceed with the *${plan} Plan (${price})*. Please share the next steps.`;
-    link.setAttribute("href", buildWhatsAppUrl(msg));
-  });
-
-  // Quotation modal triggers
-  document.getElementById("openQuotationBtn")?.addEventListener("click", openQuotationModal);
-  document.getElementById("quoteCloseBtn")?.addEventListener("click", closeQuotationModal);
-  document.getElementById("quotationModal")?.addEventListener("click", (e) => {
-    if (e.target.id === "quotationModal") closeQuotationModal();
-  });
-  document.getElementById("printQuoteBtn")?.addEventListener("click", () => window.print());
-
-  // Escape key closes quotation modal too
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeQuotationModal();
-  });
-
-  // Pro Arabic/RTL toggle
-  document.getElementById("langToggleBtn")?.addEventListener("click", () => {
-    setLanguage(state.lang === "en" ? "ar" : "en");
-    showToast(state.lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
-  });
-
-  // Load initial plan from ?plan= query string if present
-  const urlPlan = new URLSearchParams(window.location.search).get("plan");
-  if (urlPlan === "quote" || urlPlan === "quotation") {
-    setTier("pro", false);
-    openQuotationModal();
-  } else if (urlPlan && TIER_INFO[urlPlan]) {
-    setTier(urlPlan, false);
-  } else {
-    setTier("pro", false);
-  }
-}
-
 /* Boot */
 document.addEventListener("DOMContentLoaded", () => {
   initSiteConfig();
@@ -1275,6 +1072,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFiltersAndEvents();
   initCalculator();
   initContactForm();
-  initTierShowcaseAndQuotation();
+  renderProperties();
   initScrollReveal();
 });

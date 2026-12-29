@@ -7,45 +7,10 @@
   <meta name="description" content="Discover freehold plots, luxury villas, and commercial buildings across Dubai, Abu Dhabi & Sharjah with direct WhatsApp and email advisory from Ibrahim Abdalla." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="tier-pro">
-  <!-- Interactive Client Tier Preview Bar -->
-  <div class="tier-bar" id="tierBar" role="region" aria-label="Website plan preview switcher">
-    <div class="container tier-bar-inner">
-      <div class="tier-bar-label">
-        <span class="tier-dot"></span>
-        <span>Live Preview</span>
-      </div>
-
-      <div class="tier-switcher" role="tablist" aria-label="Select website tier">
-        <button type="button" class="tier-tab" data-tier="basic" role="tab" aria-selected="false">
-          <span class="tier-num">01</span>
-          <span class="tier-tab-name">Basic</span>
-          <span class="tier-tab-price">AED 3,000</span>
-        </button>
-        <button type="button" class="tier-tab" data-tier="intermediate" role="tab" aria-selected="false">
-          <span class="tier-num">02</span>
-          <span class="tier-tab-name">Intermediate</span>
-          <span class="tier-tab-price">AED 5,000</span>
-        </button>
-        <button type="button" class="tier-tab is-active" data-tier="pro" role="tab" aria-selected="true">
-          <span class="tier-num">03</span>
-          <span class="tier-tab-name">Pro</span>
-          <span class="tier-tab-price">AED 6,000</span>
-        </button>
-      </div>
-
-      <button type="button" class="tier-quote-btn" id="openQuotationBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
-        </svg>
-        <span>Proposal &amp; Quote</span>
-      </button>
-    </div>
-  </div>
-
+<body>
   <!-- Header / Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
@@ -63,19 +28,16 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#categories" data-min-tier="intermediate" data-i18n="navCategories">Categories</a>
-        <a href="#properties" data-nav-filter="All" data-i18n="navProperties">Properties</a>
-        <a href="#properties" data-nav-filter="Plot" data-i18n="navPlots">Plots</a>
-        <a href="#properties" data-nav-filter="House" data-i18n="navHouses">Houses</a>
-        <a href="#properties" data-nav-filter="Building" data-i18n="navBuildings">Buildings</a>
-        <a href="#calculator" data-min-tier="pro" data-i18n="navEstimator">Estimator</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#categories">Categories</a>
+        <a href="#properties" data-nav-filter="All">Properties</a>
+        <a href="#properties" data-nav-filter="Plot">Plots</a>
+        <a href="#properties" data-nav-filter="House">Houses</a>
+        <a href="#properties" data-nav-filter="Building">Buildings</a>
+        <a href="#calculator">Estimator</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="lang-toggle" id="langToggleBtn" data-min-tier="pro" title="Switch language between English and Arabic" aria-label="Toggle Arabic language">
-          عربي
-        </button>
         <a href="#contact" class="nav-email-btn js-general-email" aria-label="Send an email">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -124,26 +86,26 @@
       </div>
 
       <div class="container hero-content">
-        <span class="eyebrow eyebrow-light" data-i18n="heroEyebrow">Dubai &bull; Abu Dhabi &bull; Sharjah &bull; Freehold</span>
-        <h1 data-i18n="heroTitle">Spaces built to live in.<br /><em>Land built to last.</em></h1>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">
+        <span class="eyebrow eyebrow-light">Dubai &bull; Abu Dhabi &bull; Sharjah &bull; Freehold</span>
+        <h1>Spaces built to live in.<br /><em>Land built to last.</em></h1>
+        <p class="hero-subtitle">
           Discover DLD-verified freehold plots, luxury family villas, and high-yield commercial buildings across the Gulf — with transparent AED pricing and direct WhatsApp &amp; email advisory.
         </p>
 
         <div class="hero-actions">
-          <a href="#properties" class="btn btn-brass" data-i18n="heroBrowse">Browse Listings</a>
+          <a href="#properties" class="btn btn-brass">Browse Listings</a>
           <a href="#" class="btn btn-ghost-light js-general-whatsapp" target="_blank" rel="noopener noreferrer">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
               <path d="M12.05 2a9.95 9.95 0 0 0-8.578 14.996L2 22l5.158-1.353A9.95 9.95 0 1 0 12.05 2zm0 18.23a8.24 8.24 0 0 1-4.2-1.15l-.301-.179-3.061.803.817-2.985-.196-.312A8.26 8.26 0 1 1 12.05 20.23z"/>
             </svg>
-            <span data-i18n="heroWa">Talk on WhatsApp</span>
+            Talk on WhatsApp
           </a>
         </div>
       </div>
 
-      <!-- Floating Search Bar (Pro tier) -->
-      <div class="container hero-search-wrap" data-min-tier="pro">
+      <!-- Floating Search Bar -->
+      <div class="container hero-search-wrap">
         <form class="search-card" id="heroSearchForm">
           <div class="search-tabs" role="tablist" aria-label="Filter by property category">
             <button type="button" class="search-tab is-active" data-hero-type="All">All Types</button>
@@ -189,8 +151,8 @@
       </div>
     </section>
 
-    <!-- Trust Metrics Strip (Intermediate & Pro) -->
-    <section class="trust-strip" aria-label="Key metrics" data-min-tier="intermediate">
+    <!-- Trust Metrics Strip -->
+    <section class="trust-strip" aria-label="Key metrics">
       <div class="container trust-grid">
         <div class="trust-item">
           <span class="trust-value">140+</span>
@@ -211,8 +173,8 @@
       </div>
     </section>
 
-    <!-- Category Showcase: Plots, Houses, Buildings (Intermediate & Pro) -->
-    <section class="section" id="categories" data-min-tier="intermediate">
+    <!-- Category Showcase: Plots, Houses, Buildings -->
+    <section class="section" id="categories">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -281,8 +243,8 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow" data-i18n="catEyebrow">Featured Collection</span>
-            <h2 data-i18n="catHeading">Curated listings ready for viewing</h2>
+            <span class="eyebrow">Featured Collection</span>
+            <h2>Curated listings ready for viewing</h2>
           </div>
           <p class="section-copy">
             Filter by category, save your shortlist, or reach our team directly on WhatsApp or email with any listing pre-filled.
@@ -296,13 +258,13 @@
             <button type="button" class="filter-pill" data-filter="Plot">Plots <span class="pill-count" id="countPlot">3</span></button>
             <button type="button" class="filter-pill" data-filter="House">Houses <span class="pill-count" id="countHouse">3</span></button>
             <button type="button" class="filter-pill" data-filter="Building">Buildings <span class="pill-count" id="countBuilding">3</span></button>
-            <button type="button" class="filter-pill filter-pill-saved" data-filter="Saved" data-min-tier="pro">
+            <button type="button" class="filter-pill filter-pill-saved" data-filter="Saved">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               Saved <span class="pill-count" id="countSaved">0</span>
             </button>
           </div>
 
-          <div class="filter-controls" data-min-tier="intermediate">
+          <div class="filter-controls">
             <select id="purposeFilter" aria-label="Filter by listing purpose">
               <option value="All">All Purposes</option>
               <option value="For Sale">For Sale</option>
@@ -340,8 +302,8 @@
       </div>
     </section>
 
-    <!-- Mortgage & Investment Estimator (Pro tier) -->
-    <section class="section" id="calculator" data-min-tier="pro">
+    <!-- Mortgage & Investment Estimator -->
+    <section class="section" id="calculator">
       <div class="container">
         <div class="calc-layout reveal">
           <div class="calc-intro">
@@ -430,8 +392,8 @@
       </div>
     </section>
 
-    <!-- Advisory Services (Pro tier) -->
-    <section class="section section-dark" id="services" data-min-tier="pro">
+    <!-- Advisory Services -->
+    <section class="section section-dark" id="services">
       <div class="container">
         <div class="section-head section-head-light reveal">
           <div>
@@ -479,8 +441,8 @@
       </div>
     </section>
 
-    <!-- Client Testimonials (Pro tier) -->
-    <section class="section" data-min-tier="pro">
+    <!-- Client Testimonials -->
+    <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -581,7 +543,7 @@
               </div>
             </div>
 
-            <div class="quick-topics" data-min-tier="intermediate">
+            <div class="quick-topics">
               <span class="presets-label">Quick inquiry topics:</span>
               <div class="quick-topic-row">
                 <button type="button" class="topic-chip" data-topic="Plot">Looking for a Plot</button>
@@ -713,7 +675,7 @@
           <a href="#contact">Book a Site Visit</a>
         </div>
 
-        <div class="footer-col" data-min-tier="pro">
+        <div class="footer-col">
           <h4>New Listing Alerts</h4>
           <p class="footer-small">Get new plots, villas, and off-market buildings across the Gulf delivered weekly.</p>
           <form class="newsletter-form" id="newsletterForm">
@@ -738,160 +700,14 @@
     </div>
   </div>
 
-  <!-- Floating WhatsApp Quick Button (Intermediate & Pro) -->
-  <a href="#" class="floating-whatsapp js-general-whatsapp" data-min-tier="intermediate" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="#" class="floating-whatsapp js-general-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
       <path d="M12.05 2a9.95 9.95 0 0 0-8.578 14.996L2 22l5.158-1.353A9.95 9.95 0 1 0 12.05 2zm0 18.23a8.24 8.24 0 0 1-4.2-1.15l-.301-.179-3.061.803.817-2.985-.196-.312A8.26 8.26 0 1 1 12.05 20.23z"/>
     </svg>
     <span class="floating-label">WhatsApp Us</span>
   </a>
-
-  <!-- Proposal & Quotation Modal (Printable PDF) -->
-  <div class="modal-backdrop quote-backdrop" id="quotationModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle" hidden>
-    <div class="quote-panel">
-      <div class="quote-toolbar no-print">
-        <span class="quote-toolbar-label">Client Proposal &amp; Quotation Sheet</span>
-        <div class="quote-toolbar-actions">
-          <button type="button" class="btn btn-brass btn-sm" id="printQuoteBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Print / Save PDF
-          </button>
-          <button type="button" class="quote-close" id="quoteCloseBtn" aria-label="Close quotation">&times;</button>
-        </div>
-      </div>
-
-      <div class="quote-document" id="quoteDocument">
-        <header class="quote-header">
-          <div>
-            <span class="eyebrow">Website Proposal &amp; Quotation</span>
-            <h2 id="quoteModalTitle">Ibrahim Abdalla Real Estate Website</h2>
-            <p class="quote-sub">Gulf-ready real estate showcase featuring Plots, Houses (Villas) &amp; Buildings in AED with direct WhatsApp and Email contact.</p>
-          </div>
-          <div class="quote-meta">
-            <div><span>Quote Ref</span><strong>QT-2026-IA01</strong></div>
-            <div><span>Prepared For</span><strong>Ibrahim Abdalla</strong></div>
-            <div><span>Date</span><strong>29 Dec 2026</strong></div>
-            <div><span>Validity</span><strong>14 Days</strong></div>
-          </div>
-        </header>
-
-        <!-- 3 Pricing Tier Cards -->
-        <div class="quote-tiers">
-          <div class="quote-tier-card">
-            <div class="qt-badge">Tier 01</div>
-            <h3>Basic</h3>
-            <div class="qt-price">AED 3,000</div>
-            <div class="qt-meta">One-time &bull; Delivery: 3–4 Days</div>
-            <p class="qt-desc">Clean, fast single-page showcase to present your Gulf listings with instant WhatsApp &amp; Email contact.</p>
-            <ul>
-              <li>Clean responsive layout (mobile &amp; desktop)</li>
-              <li>Up to 6 listings (Plots, Houses &amp; Buildings)</li>
-              <li>Category tabs (All / Plots / Houses / Buildings)</li>
-              <li>Direct WhatsApp &amp; Email inquiry buttons</li>
-              <li>Simple contact form &amp; office details</li>
-              <li>Free Vercel hosting setup + 1 revision</li>
-            </ul>
-            <div class="qt-actions no-print">
-              <button type="button" class="btn btn-outline-dark btn-sm btn-block" data-preview-from-quote="basic">Preview Basic</button>
-              <a href="#" class="btn btn-whatsapp btn-sm btn-block js-approve-plan" data-plan-name="Basic" data-plan-price="AED 3,000" target="_blank" rel="noopener noreferrer">Approve Basic</a>
-            </div>
-          </div>
-
-          <div class="quote-tier-card">
-            <div class="qt-badge">Tier 02</div>
-            <h3>Intermediate</h3>
-            <div class="qt-price">AED 5,000</div>
-            <div class="qt-meta">One-time &bull; Delivery: 5–7 Days</div>
-            <p class="qt-desc">Elevated warm-editorial luxury design with rich filtering, full property detail views, and stronger lead conversion.</p>
-            <ul>
-              <li>Everything in <strong>Basic</strong>, plus:</li>
-              <li>Architectural luxury theme &amp; brand styling</li>
-              <li>Up to 9 curated Gulf listings + trust metrics</li>
-              <li>Category showcase cards (Plots / Villas / Buildings)</li>
-              <li>Sale/Lease filter &amp; price/date sorting</li>
-              <li>Rich Property Detail modal &amp; highlights</li>
-              <li>Dual-send form (WhatsApp/Email) + quick topics</li>
-              <li>Floating WhatsApp button + 2 revisions</li>
-            </ul>
-            <div class="qt-actions no-print">
-              <button type="button" class="btn btn-outline-dark btn-sm btn-block" data-preview-from-quote="intermediate">Preview Intermediate</button>
-              <a href="#" class="btn btn-whatsapp btn-sm btn-block js-approve-plan" data-plan-name="Intermediate" data-plan-price="AED 5,000" target="_blank" rel="noopener noreferrer">Approve Intermediate</a>
-            </div>
-          </div>
-
-          <div class="quote-tier-card is-recommended">
-            <div class="qt-rec-pill">Recommended &bull; Best Value</div>
-            <div class="qt-badge">Tier 03</div>
-            <h3>Pro</h3>
-            <div class="qt-price">AED 6,000</div>
-            <div class="qt-meta">One-time &bull; Delivery: 7–10 Days</div>
-            <p class="qt-desc">Complete flagship Gulf advisory platform built to convert high-value buyers &amp; investors across English and Arabic.</p>
-            <ul>
-              <li>Everything in <strong>Intermediate</strong>, plus:</li>
-              <li>Floating Hero Smart Search (keyword &amp; AED budget)</li>
-              <li>Saved Shortlist (favorites persisted on device)</li>
-              <li>Site Visit Scheduler inside property modal</li>
-              <li>Interactive UAE / AED Mortgage Estimator</li>
-              <li>Advisory Services &amp; Client Testimonials bands</li>
-              <li><strong>EN / عربي (Arabic RTL)</strong> language toggle</li>
-              <li>Listing alerts form, basic SEO &amp; 30-day support</li>
-              <li>3 revision rounds + full GitHub source handover</li>
-            </ul>
-            <div class="qt-actions no-print">
-              <button type="button" class="btn btn-outline-dark btn-sm btn-block" data-preview-from-quote="pro">Preview Pro</button>
-              <a href="#" class="btn btn-whatsapp btn-sm btn-block js-approve-plan" data-plan-name="Pro" data-plan-price="AED 6,000" target="_blank" rel="noopener noreferrer">Approve Pro</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Comparison Table -->
-        <div class="quote-matrix-wrap">
-          <h4>Feature Comparison Matrix</h4>
-          <table class="quote-matrix">
-            <thead>
-              <tr>
-                <th>Feature / Deliverable</th>
-                <th>Basic<br /><small>AED 3,000</small></th>
-                <th>Intermediate<br /><small>AED 5,000</small></th>
-                <th>Pro<br /><small>AED 6,000</small></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Responsive Mobile &amp; Desktop Design</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Plots, Houses (Villas) &amp; Buildings Categories</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Pre-filled WhatsApp &amp; Email Contact</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Included Curated Listings</td><td>6</td><td>9</td><td>9+ (Unlimited ready)</td></tr>
-              <tr><td>Luxury Editorial Theme &amp; Category Cards</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Sale/Lease Filter &amp; Sort Controls</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Full Property Detail Modal &amp; Copy Summary</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Floating WhatsApp Concierge &amp; Quick Topics</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Hero Smart Search (Keyword &amp; AED Budget)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-              <tr><td>Saved Shortlist (Favorites Persistence)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-              <tr><td>Site Visit Scheduler (Date + WA/Email)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-              <tr><td>Interactive AED Mortgage Estimator</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-              <tr><td>Advisory Services, Testimonials &amp; Alerts</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-              <tr><td>English / Arabic (RTL) Language Toggle</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-              <tr><td>Revision Rounds</td><td>1</td><td>2</td><td>3</td></tr>
-              <tr><td>Post-Launch Technical Support</td><td>7 Days</td><td>14 Days</td><td>30 Days</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Terms & Footer -->
-        <div class="quote-terms">
-          <div>
-            <h4>Payment Terms</h4>
-            <p><strong>50% advance</strong> upon plan approval to begin customization and branding. <strong>50% balance</strong> upon final review and live launch.</p>
-          </div>
-          <div>
-            <h4>Notes &amp; Inclusions</h4>
-            <p>All prices are in <strong>AED</strong> (one-time development fee). Includes GitHub source repository and Vercel hosting setup. Custom domain (e.g. <code>.ae</code> / <code>.com</code>) and paid third-party services are billed directly at actual cost if needed.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

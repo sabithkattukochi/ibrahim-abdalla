@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Haven & Acre — Interactive Real Estate Platform
+   Ibrahim Abdalla — Interactive Real Estate Platform
    ========================================================================== */
 
 /* Centralized Site Configuration — update these values with your real details */
 const SITE_CONFIG = {
-  brandName: "Haven & Acre",
+  brandName: "Ibrahim Abdalla",
   whatsappNumber: "971501234567", // UAE international digits only, no + or spaces
   displayPhone: "+971 50 123 4567",
-  email: "advisory@havenandacre.ae",
+  email: "advisory@ibrahimabdalla.ae",
   address: "Boulevard Plaza Tower 2, Level 14, Downtown Dubai, UAE",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM GST • Sun by appointment",
   currencySymbol: "AED ",
@@ -281,7 +281,7 @@ const state = {
 
 function loadSavedIds() {
   try {
-    const raw = localStorage.getItem("haven_acre_saved");
+    const raw = localStorage.getItem("ibrahim_abdalla_saved");
     return raw ? JSON.parse(raw) : [];
   } catch {
     return [];
@@ -290,7 +290,7 @@ function loadSavedIds() {
 
 function saveSavedIds() {
   try {
-    localStorage.setItem("haven_acre_saved", JSON.stringify(state.savedIds));
+    localStorage.setItem("ibrahim_abdalla_saved", JSON.stringify(state.savedIds));
   } catch {
     /* ignore storage restrictions */
   }
@@ -895,7 +895,7 @@ function initContactForm() {
           Plot: "Hi, I'm looking for a freehold residential or mixed-use corner plot in Dubai, Abu Dhabi, or Sharjah. Please share affection plans and pricing in AED.",
           House: "Hi, I'm interested in viewing move-in ready family villas or townhouses (Golden Visa eligible options welcome). Please share listings matching my AED budget.",
           Building: "Hi, I'm exploring commercial towers or whole residential apartment buildings for investment in the UAE. Please share occupancy, ROI, and AED asking prices.",
-          Sell: "Hi, I would like to list my Gulf property with Haven & Acre. Please let me know the valuation and RERA onboarding steps.",
+          Sell: "Hi, I would like to list my Gulf property with Ibrahim Abdalla. Please let me know the valuation and RERA onboarding steps.",
         };
         msg.value = templates[topic] || "";
         msg.focus();

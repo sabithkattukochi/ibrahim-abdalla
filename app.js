@@ -7,8 +7,9 @@ const SITE_CONFIG = {
   brandName: "Abdalla Ibrahim",
   whatsappNumber: "971555052600", // UAE international digits only, no + or spaces
   displayPhone: "+971 55 505 2600",
-  email: "advisory@abdallaibrahim.com",
-  address: "Muvaila Aria, Sharjah, UAE",
+  landline: "06 558 7567",
+  email: "PHMASHOOD@gmail.com",
+  address: "Muvaila, Sharjah, UAE • P.O. Box 285",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM GST • Sun by appointment",
   currencySymbol: "AED ",
 };
@@ -336,10 +337,12 @@ function initSiteConfig() {
   });
 
   const phoneEl = document.getElementById("displayPhone");
+  const landlineEl = document.getElementById("displayLandline");
   const emailEl = document.getElementById("displayEmail");
   const addrEl = document.getElementById("displayAddress");
   const hoursEl = document.getElementById("displayHours");
   if (phoneEl) phoneEl.textContent = SITE_CONFIG.displayPhone;
+  if (landlineEl) landlineEl.textContent = SITE_CONFIG.landline;
   if (emailEl) emailEl.textContent = SITE_CONFIG.email;
   if (addrEl) addrEl.textContent = SITE_CONFIG.address;
   if (hoursEl) hoursEl.textContent = SITE_CONFIG.hours;
@@ -910,6 +913,7 @@ function initContactForm() {
     btn.addEventListener("click", () => {
       const target = btn.dataset.copyTarget;
       if (target === "phone") copyText(SITE_CONFIG.displayPhone, "WhatsApp number copied");
+      if (target === "landline") copyText(SITE_CONFIG.landline, "Telephone number copied");
       if (target === "email") copyText(SITE_CONFIG.email, "Email address copied");
     });
   });

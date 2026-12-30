@@ -5,8 +5,8 @@
 /* Centralized Site Configuration — update these values with your real details */
 const SITE_CONFIG = {
   brandName: "Abdalla Ibrahim",
-  whatsappNumber: "971501234567", // UAE international digits only, no + or spaces
-  displayPhone: "+971 50 123 4567",
+  whatsappNumber: "971555052600", // UAE international digits only, no + or spaces
+  displayPhone: "+971 55 505 2600",
   email: "advisory@abdallaibrahim.com",
   address: "Muvaila Aria, Sharjah, UAE",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM GST • Sun by appointment",

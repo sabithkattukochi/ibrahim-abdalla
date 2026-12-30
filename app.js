@@ -8,7 +8,7 @@ const SITE_CONFIG = {
   whatsappNumber: "971501234567", // UAE international digits only, no + or spaces
   displayPhone: "+971 50 123 4567",
   email: "advisory@abdallaibrahim.com",
-  address: "Boulevard Plaza Tower 2, Level 14, Downtown Dubai, UAE",
+  address: "Muvaila Aria, Sharjah, UAE",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM GST • Sun by appointment",
   currencySymbol: "AED ",
 };
@@ -942,9 +942,33 @@ function initNavigation() {
     });
   });
 
-  // Nav & footer category filter shortcuts
+  // Nav & footer category shortcuts (pre-select category in inquiry form when Featured Collection is hidden)
+  const jumpToInquiry = (category, queryText = "", purpose = "All") => {
+    const select = document.getElementById("inqCategory");
+    const msg = document.getElementById("inqMessage");
+    const form = document.getElementById("contactForm");
+    const successBox = document.getElementById("formSuccess");
+    const normalized = category === "All" ? "General" : category;
+    if (select && ["Plot", "House", "Building", "Sell", "General"].includes(normalized)) {
+      select.value = normalized;
+    }
+    if (msg && (category !== "All" || queryText)) {
+      const purposeNote = purpose !== "All" ? ` (${purpose})` : "";
+      const locNote = queryText ? ` near ${queryText}` : "";
+      msg.value = `Hi, I'm interested in ${category === "All" ? "available properties" : `${category.toLowerCase()}s`}${purposeNote}${locNote}. Please share current options and pricing in AED.`;
+    }
+    if (form) form.hidden = false;
+    if (successBox) successBox.hidden = true;
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   document.querySelectorAll("[data-nav-filter]").forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (e) => {
+      if (!document.getElementById("propertyGrid")) {
+        e.preventDefault();
+        jumpToInquiry(link.dataset.navFilter);
+        return;
+      }
       state.category = link.dataset.navFilter;
       state.purpose = "All";
       state.budget = "any";
@@ -957,6 +981,10 @@ function initNavigation() {
   document.querySelectorAll("[data-jump-category]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!document.getElementById("propertyGrid")) {
+        jumpToInquiry(el.dataset.jumpCategory);
+        return;
+      }
       state.category = el.dataset.jumpCategory;
       state.purpose = "All";
       state.budget = "any";
@@ -981,9 +1009,24 @@ function initFiltersAndEvents() {
   document.getElementById("heroSearchForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const activeTab = document.querySelector(".search-tab.is-active");
-    state.category = activeTab ? activeTab.dataset.heroType : "All";
-    state.query = document.getElementById("heroQuery")?.value || "";
-    state.purpose = document.getElementById("heroPurpose")?.value || "All";
+    const cat = activeTab ? activeTab.dataset.heroType : "All";
+    const query = document.getElementById("heroQuery")?.value.trim() || "";
+    const purpose = document.getElementById("heroPurpose")?.value || "All";
+    if (!document.getElementById("propertyGrid")) {
+      const select = document.getElementById("inqCategory");
+      const msg = document.getElementById("inqMessage");
+      if (select) select.value = cat === "All" ? "General" : cat;
+      if (msg) {
+        const purposeNote = purpose !== "All" ? ` (${purpose})` : "";
+        const locNote = query ? ` matching "${query}"` : "";
+        msg.value = `Hi, I'm looking for ${cat === "All" ? "properties" : `${cat.toLowerCase()}s`}${purposeNote}${locNote}. Please share available options and AED pricing.`;
+      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    state.category = cat;
+    state.query = query;
+    state.purpose = purpose;
     state.budget = document.getElementById("heroBudget")?.value || "any";
     renderProperties();
     document.getElementById("properties")?.scrollIntoView({ behavior: "smooth" });

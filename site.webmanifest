@@ -1,0 +1,16 @@
+{
+  "name": "Abdalla Ibrahim Real Estate Advisory",
+  "short_name": "Abdalla Ibrahim",
+  "description": "Freehold plots, luxury villas, and commercial buildings in Muvaila Aria, Sharjah & across the UAE.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#132620",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

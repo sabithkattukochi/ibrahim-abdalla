@@ -8,7 +8,8 @@ const SITE_CONFIG = {
   whatsappNumber: "971555052600", // UAE international digits only, no + or spaces
   displayPhone: "+971 55 505 2600",
   landline: "06 558 7567",
-  email: "PHMASHOOD@gmail.com",
+  email: "info@abdallaibrahim.com",
+  emailAlt: "PHMASHOOD@gmail.com",
   address: "Muvaila, Sharjah, UAE • P.O. Box 285",
   hours: "Mon – Sat: 9:00 AM – 8:00 PM GST • Sun by appointment",
   currencySymbol: "AED ",
@@ -304,7 +305,8 @@ function buildWhatsAppUrl(message) {
 }
 
 function buildEmailUrl(subject, body) {
-  return `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const ccParam = SITE_CONFIG.emailAlt ? `cc=${encodeURIComponent(SITE_CONFIG.emailAlt)}&` : "";
+  return `mailto:${SITE_CONFIG.email}?${ccParam}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 function formatMoney(amount) {
@@ -339,16 +341,19 @@ function initSiteConfig() {
   const phoneEl = document.getElementById("displayPhone");
   const landlineEl = document.getElementById("displayLandline");
   const emailEl = document.getElementById("displayEmail");
+  const emailAltEl = document.getElementById("displayEmailAlt");
   const addrEl = document.getElementById("displayAddress");
   const hoursEl = document.getElementById("displayHours");
   if (phoneEl) phoneEl.textContent = SITE_CONFIG.displayPhone;
   if (landlineEl) landlineEl.textContent = SITE_CONFIG.landline;
   if (emailEl) emailEl.textContent = SITE_CONFIG.email;
+  if (emailAltEl) emailAltEl.textContent = SITE_CONFIG.emailAlt;
   if (addrEl) addrEl.textContent = SITE_CONFIG.address;
   if (hoursEl) hoursEl.textContent = SITE_CONFIG.hours;
 
   document.querySelectorAll(".js-phone-text").forEach((el) => (el.textContent = SITE_CONFIG.displayPhone));
   document.querySelectorAll(".js-email-text").forEach((el) => (el.textContent = SITE_CONFIG.email));
+  document.querySelectorAll(".js-email-alt-text").forEach((el) => (el.textContent = SITE_CONFIG.emailAlt));
 }
 
 /* Update Category Counts */
@@ -915,6 +920,7 @@ function initContactForm() {
       if (target === "phone") copyText(SITE_CONFIG.displayPhone, "WhatsApp number copied");
       if (target === "landline") copyText(SITE_CONFIG.landline, "Telephone number copied");
       if (target === "email") copyText(SITE_CONFIG.email, "Email address copied");
+      if (target === "emailAlt") copyText(SITE_CONFIG.emailAlt, "Email address copied");
     });
   });
 }
